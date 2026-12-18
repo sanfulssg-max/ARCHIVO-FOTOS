@@ -1,0 +1,22 @@
+Mi Archivo Fotográfico Android 0.6.1-alpha5
+
+Verificaciones realizadas en esta entrega:
+- ZIP reconstruido y validado con `unzip -t` (sin errores de compresión).
+- Revisión estática: Room schema v5; migraciones no destructivas 3→4 y 4→5 encadenadas.
+- Revisión estática: SHA-256 tiene índice NO único; documentUri conserva índice único.
+- Revisión estática: los archivos con contenido idéntico en URIs distintas se conservan como filas separadas y se marcan mediante duplicateOfPhotoId.
+- Revisión estática: DAO expone consulta y recuento de duplicados.
+- Revisión estática: el importador usa openInputStream y no contiene operaciones de borrar, renombrar o mover originales.
+- Manifest sin permiso INTERNET.
+
+NO VERIFICADO:
+- Compilación Gradle / APK (el entorno de trabajo no tiene `gradle` instalado).
+- Instalación y ejecución en Samsung.
+- Acceso SAF real, rendimiento con miles de archivos y exactitud EXIF/GPS en fotografías reales.
+- Pantalla para revisar/gestionar duplicados; la relación ya se almacena y el DAO está preparado.
+- Filtros, galería completa, geocodificación y agrupación de rostros.
+
+Compilación remota:
+- Se mantiene workflow manual de GitHub Actions con JDK 17, Android SDK 35 y Gradle 8.9.
+- No se ha ejecutado. Requiere que el código se suba a un repositorio GitHub (preferiblemente privado) y que se lance el workflow.
+- No subir fotografías ni la base de datos personal al repositorio.
